@@ -186,11 +186,13 @@ export function CoffeeFilm() {
           opacity="0"
         />
         {/* 濺起的水花 */}
-        <g className="film-splash" opacity="0">
-          {[-1, -0.5, 0.5, 1].map((d, i) => (
-            <circle key={i} className="film-drop" data-d={d} cx="0" cy={FILM.fillTop} r="4" fill="#3e2214" />
-          ))}
-        </g>
+        {letters.map((_, li) => (
+          <g key={li} className="film-splash" transform={`translate(${letterCenter(li)} 0)`} opacity="0">
+            {[-1, -0.5, 0.5, 1].map((d, i) => (
+              <circle key={i} className="film-drop" data-d={d} cx="0" cy={FILM.fillTop} r="4" fill="#3e2214" />
+            ))}
+          </g>
+        ))}
 
         <g transform={`translate(${FILM.stove.x} ${FILM.stove.y})`}>
           <g className="film-pot-wrap">

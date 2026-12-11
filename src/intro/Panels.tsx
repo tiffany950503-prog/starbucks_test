@@ -1,7 +1,7 @@
 /**
  * 四格分鏡的插圖（純 SVG，沒有動畫邏輯）。
  * 動畫在 introTimeline.ts 用 class 名稱抓元素來做。
- * 每格 viewBox 都是 300 × 360。
+ * 每格 viewBox 都是 300 × 360。第四格是長鏡頭本身，見 introTimeline.ts。
  */
 
 const Bean = ({ className = '' }: { className?: string }) => (
@@ -151,51 +151,5 @@ export function PanelThirdPlace() {
   );
 }
 
-/** SC.04 今天：杯子上寫下名字，社區的窗一扇扇亮起 */
-export function PanelNames() {
-  return (
-    <svg viewBox="0 0 300 360" className="panel-art">
-      <rect width="300" height="360" fill="#efe4d2" />
-      {/* 杯子 */}
-      <g transform="translate(150 150)">
-        <rect x="-50" y="-92" width="100" height="14" rx="5" fill="#fbf7f0" stroke="#d8cbb6" />
-        <path d="M-46,-78 L46,-78 L36,80 L-36,80 Z" fill="#fbf7f0" stroke="#d8cbb6" />
-        <path d="M-42,-14 L42,-14 L38,36 L-38,36 Z" fill="#c49a6c" />
-        <text
-          className="p4-name"
-          x="0"
-          y="-36"
-          textAnchor="middle"
-          fontFamily="Caveat, cursive"
-          fontSize="34"
-          fill="transparent"
-          stroke="#1e3932"
-          strokeWidth="1.4"
-        >
-          for you
-        </text>
-        <path className="p4-heart" d="M0,6 c-5,-8 -16,-3 -11,5 l11,11 l11,-11 c5,-8 -6,-13 -11,-5 z" fill="#fbf7f0" opacity="0" />
-      </g>
-      {/* 馬克筆 */}
-      <g className="p4-marker" transform="translate(212 96) rotate(35)">
-        <rect x="-6" y="-48" width="12" height="52" rx="3" fill="#1e3932" />
-        <path d="M-6,4 L6,4 L2,14 L-2,14 Z" fill="#333" />
-      </g>
-      {/* 社區小房子 */}
-      {Array.from({ length: 5 }, (_, i) => {
-        const x = 18 + i * 56;
-        const h = [56, 70, 50, 64, 54][i];
-        return (
-          <g key={i} transform={`translate(${x} ${340 - h})`}>
-            <rect width="44" height={h} fill="#6f4e37" />
-            <path d={`M-4,0 L22,-18 L48,0 Z`} fill="#4a3426" />
-            <rect className="p4-window" x="8" y="14" width="10" height="12" fill="#3b2b20" />
-            <rect className="p4-window" x="26" y="14" width="10" height="12" fill="#3b2b20" />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-export const panelArts = [PanelBeans, PanelEspresso, PanelThirdPlace, PanelNames];
+/** 第四格不是靜態插圖：長鏡頭本身會縮小放進第四格，之後直接放大成全螢幕 */
+export const panelArts = [PanelBeans, PanelEspresso, PanelThirdPlace];

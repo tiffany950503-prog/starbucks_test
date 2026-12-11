@@ -36,8 +36,8 @@ export const scenes: Scene[] = [
   {
     slate: 'SC.04',
     year: 'TODAY',
-    place: 'Every cup · Every name',
-    title: '每一杯，都寫著一個名字',
+    place: 'Every cup · Every one',
+    title: '今天，為你煮一杯',
     line: '在每個人、每一杯、每個社區裡，滋潤人們的心。',
   },
 ];

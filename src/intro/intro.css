@@ -28,7 +28,6 @@
 
 .panel {
   margin: 0;
-  will-change: transform, opacity;
 }
 
 .panel-frame {
@@ -59,12 +58,13 @@
   position: absolute;
   top: 20px;
   left: 12px;
-  z-index: 1;
   font: 700 10px/1 'Courier Prime', monospace;
   letter-spacing: 0.1em;
   color: #f2f0eb;
   background: rgba(20, 15, 12, 0.75);
   padding: 4px 6px;
+  /* 蓋在第四格的長鏡頭上面 */
+  z-index: 2;
   border-radius: 2px;
 }
 .panel-slate i {
@@ -121,7 +121,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
+  z-index: 1;
+  will-change: transform, clip-path;
+}
+.panel-live {
+  background: radial-gradient(ellipse at 50% 40%, #e2d0b9, #b8987a);
 }
 .film-svg {
   width: 100%;

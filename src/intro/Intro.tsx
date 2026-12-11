@@ -31,7 +31,7 @@ export default function Intro({ onEnter }: Props) {
 
       <div className="storyboard">
         {scenes.map((s, i) => {
-          const Art = panelArts[i];
+          const Art = panelArts[i] ?? (() => <div className="panel-art panel-live" />);
           return (
             <figure className="panel" key={s.slate}>
               <div className="panel-frame">
