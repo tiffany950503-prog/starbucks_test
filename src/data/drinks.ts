@@ -3,7 +3,7 @@ import type { Drink } from './types';
 // 顏色集中管理，動畫與拼貼共用
 export const C = {
   blackTea: '#8B4A2B',
-  milk: '#F3E9DC',
+  milk: '#FBF6EC',
   espresso: '#4A2C1D',
   water: '#E8DCC8',
   coldBrew: '#3B2418',
@@ -72,6 +72,7 @@ export const drinks: Drink[] = [
       { type: 'pump', amount: 'sweetness', color: C.syrup, label: '壓入糖漿' },
       { type: 'pour', color: C.water, amount: 0.6, label: '倒入熱水' },
       { type: 'pour', color: C.espresso, amount: 0.3, label: '注入濃縮咖啡' },
+      { type: 'stir', label: '攪拌均勻' },
       { type: 'lid', label: '蓋上杯蓋' },
     ],
   },

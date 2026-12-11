@@ -1,0 +1,120 @@
+.brew {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 16px 32px;
+  color: var(--green);
+}
+.brew-head {
+  text-align: center;
+}
+.brew-kicker {
+  margin: 0;
+  font: 1rem 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  color: var(--brown);
+}
+.brew-head h1 {
+  margin: 2px 0 0;
+  font: 900 clamp(1.7rem, 6vw, 2.4rem) 'Noto Serif TC', serif;
+  letter-spacing: 0.08em;
+}
+.brew-meta {
+  margin: 2px 0 0;
+  font: 0.8rem 'Courier Prime', monospace;
+  letter-spacing: 0.15em;
+  color: var(--brown);
+}
+
+.brew-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(900px, 100%);
+  margin-top: 4px;
+}
+.brew-stage {
+  width: min(360px, 82vw);
+}
+.brew-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* 步驟清單（像小票） */
+.brew-steps {
+  list-style: none;
+  margin: 0;
+  padding: 12px 16px;
+  width: min(360px, 100%);
+  background: #fbf7f0;
+  box-shadow: 0 8px 18px rgba(60, 40, 20, 0.12);
+  font-size: 0.95rem;
+  transform: rotate(0.6deg);
+}
+.brew-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  color: #b3a58f;
+  transition: color 0.25s;
+}
+.brew-steps li + li {
+  border-top: 1px dashed #e2d5bf;
+}
+.brew-step-no {
+  font: 700 0.75rem 'Courier Prime', monospace;
+}
+.brew-step-label {
+  flex: 1;
+}
+.brew-step-check {
+  font-weight: 700;
+  color: var(--green);
+  opacity: 0;
+  transform: scale(2);
+  transition: opacity 0.2s, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.brew-steps li.now {
+  color: var(--green);
+  font-weight: 700;
+}
+.brew-steps li.now .brew-step-no {
+  color: #fbf7f0;
+  background: #b5452f;
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.brew-steps li.done {
+  color: var(--green);
+}
+.brew-steps li.done .brew-step-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 桌機：杯子在左、清單在右 */
+@media (min-width: 760px) {
+  .brew-main {
+    flex-direction: row;
+    justify-content: center;
+    gap: 48px;
+  }
+  .brew-stage {
+    width: 380px;
+  }
+  .brew-steps {
+    width: 300px;
+  }
+}
+
+.brew-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  min-height: 56px;
+}
