@@ -1,0 +1,60 @@
+.result {
+  min-height: 100dvh;
+  padding: 32px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--green);
+}
+.result-card {
+  width: min(560px, 100%);
+  background: #fbf7f0;
+  border-left: 10px solid;
+  border-radius: 6px;
+  padding: 24px 22px;
+  box-shadow: 0 18px 36px rgba(60, 40, 20, 0.16);
+  line-height: 1.7;
+}
+.result-kicker {
+  margin: 0;
+  font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  color: var(--brown);
+}
+.result-card h1 {
+  margin: 4px 0 6px;
+  font: 900 2rem 'Noto Serif TC', serif;
+}
+.result-card h1 small {
+  display: block;
+  font: 0.85rem 'Courier Prime', monospace;
+  color: var(--brown);
+}
+.result-tagline {
+  font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  font-size: 1.1rem;
+}
+.result-note {
+  background: #fff4d6;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+.result-feedback {
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: #f2ead9;
+  border-radius: 6px;
+}
+.result-feedback p {
+  margin: 0.3em 0;
+}
+.result-encourage {
+  font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  font-size: 1.1rem;
+}
+.result-footer {
+  margin-top: 28px;
+  max-width: 560px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--brown);
+}
