@@ -359,8 +359,10 @@
 
 .collage-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 18px;
+  gap: 12px 18px;
   margin-top: 26px;
 }
 .collage-footer {
@@ -370,4 +372,20 @@
   font-size: 0.8rem;
   line-height: 1.6;
   color: var(--brown);
+}
+
+/* 小手機：日期標籤縮短、印章縮小，兩個才不會疊在一起 */
+@media (max-width: 380px) {
+  .date-tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+  .ink-stamp {
+    width: 76px;
+    height: 76px;
+    top: -58px;
+  }
+  .ink-stamp span {
+    font-size: 0.82rem;
+  }
 }

@@ -118,3 +118,38 @@
   margin-top: 18px;
   min-height: 56px;
 }
+
+/* 杯子出場前、糖漿瓶退場時會跑到畫面外，不要讓整頁出現橫向捲軸 */
+.brew {
+  overflow-x: clip;
+}
+
+/* 橫拿手機（矮螢幕）：杯子跟清單並排，杯子高度跟著螢幕走 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .brew {
+    padding-top: 10px;
+  }
+  .brew-head h1 {
+    font-size: 1.4rem;
+  }
+  .brew-main {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+  }
+  .brew-stage {
+    width: auto;
+    height: calc(100dvh - 120px);
+    aspect-ratio: 420 / 600;
+  }
+  .brew-stage .brew-svg {
+    height: 100%;
+    width: auto;
+    margin: 0 auto;
+  }
+  .brew-steps {
+    width: 260px;
+    font-size: 0.85rem;
+  }
+}

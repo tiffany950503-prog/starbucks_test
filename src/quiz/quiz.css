@@ -333,3 +333,20 @@
     animation: none;
   }
 }
+
+/* 320px 的小手機：選項縮小一點，字才不會被擠成直排 */
+@media (max-width: 360px) {
+  .stickers {
+    gap: 12px 8px;
+  }
+  .sticker {
+    gap: 6px;
+    padding: 8px;
+    font-size: 0.92rem;
+  }
+  .sticker-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
+}

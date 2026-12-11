@@ -1,0 +1,277 @@
+/* ── 存圖用的 9:16 限動卡（固定 360×640） ───────── */
+.story-card {
+  position: relative;
+  width: 360px;
+  height: 640px;
+  overflow: hidden;
+  padding: 26px 22px 0;
+  box-sizing: border-box;
+  color: #1e3932;
+  background-color: #f7f1e5;
+  background-image:
+    linear-gradient(rgba(30, 57, 50, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 57, 50, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif;
+}
+.story-card * {
+  box-sizing: border-box;
+}
+
+.sc-date {
+  display: inline-block;
+  padding: 5px 24px 5px 10px;
+  background: #1e3932;
+  color: #f2ead9;
+  font: 700 10px 'Courier Prime', monospace;
+  letter-spacing: 0.14em;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%);
+  transform: rotate(-3deg);
+}
+
+.sc-kicker {
+  margin: 14px 0 8px;
+  font-size: 14px;
+  color: #5b3a24;
+}
+.sc-ransom {
+  margin: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  line-height: 1;
+}
+.sc-ransom span {
+  display: inline-block;
+  padding: 0.12em 0.14em 0.16em;
+  font-weight: 900;
+  box-shadow: 2px 3px 0 rgba(43, 36, 32, 0.25);
+}
+.sc-en {
+  margin: 10px 0 0;
+  font: 9.5px 'Courier Prime', monospace;
+  letter-spacing: 0.1em;
+  color: #5b3a24;
+  white-space: nowrap;
+}
+
+.sc-stamp {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid rgba(181, 69, 47, 0.85);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #f7f1e5, inset 0 0 0 5px rgba(181, 69, 47, 0.85);
+  color: rgba(181, 69, 47, 0.9);
+  font-family: 'Noto Serif TC', serif;
+  transform: rotate(-14deg);
+}
+.sc-stamp span {
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.sc-stamp small {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+.sc-polaroid {
+  position: absolute;
+  left: 26px;
+  top: 194px;
+  width: 180px;
+  margin: 0;
+  padding: 9px 9px 0;
+  background: #fff;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1), 0 12px 22px rgba(60, 40, 20, 0.2);
+  transform: rotate(-4deg);
+}
+.sc-photo {
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+}
+.sc-photo .photo {
+  width: 100%;
+  height: 100%;
+  padding: 6% 10% 0;
+}
+.sc-photo .brew-svg {
+  width: 100%;
+  height: auto;
+}
+.sc-polaroid figcaption {
+  padding: 8px 4px 12px;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #3b2418;
+}
+.story-card .washi {
+  width: 70px;
+  height: 20px;
+}
+.story-card .washi-a { top: -9px; left: -18px; }
+.story-card .washi-b { top: -6px; right: -20px; }
+.story-card .washi-c { width: 60px; margin-left: -30px; top: -10px; }
+.story-card .washi-e { top: -10px; left: 18px; }
+
+.sc-sticky {
+  position: absolute;
+  right: 16px;
+  top: 290px;
+  width: 136px;
+  padding: 20px 12px 14px;
+  background: #fbe38a;
+  box-shadow: 0 8px 14px rgba(60, 40, 20, 0.18);
+  transform: rotate(6deg);
+}
+.sc-sticky p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3b2418;
+}
+
+.sc-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sc-note {
+  position: relative;
+  padding: 16px 14px 12px 20px;
+  background: #fffdf8;
+  background-image: repeating-linear-gradient(transparent 0 21px, rgba(30, 57, 50, 0.14) 21px 22px);
+  border-left: 3px double rgba(181, 69, 47, 0.45);
+  box-shadow: 0 6px 14px rgba(60, 40, 20, 0.12);
+  transform: rotate(-1.2deg);
+}
+.sc-note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 22px;
+}
+.sc-note .sc-note-tag {
+  font: 700 9.5px 'Courier Prime', monospace;
+  letter-spacing: 0.16em;
+  color: #b5452f;
+}
+
+.sc-ticket {
+  margin: 0 4px 0 12px;
+  display: flex;
+  background: #1e3932;
+  color: #f2ead9;
+  transform: rotate(1.5deg);
+  box-shadow: 0 6px 12px rgba(30, 57, 50, 0.25);
+}
+.sc-stub {
+  flex: none;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  border-right: 2px dashed rgba(242, 234, 217, 0.5);
+  font: 700 9px 'Courier Prime', monospace;
+  letter-spacing: 0.2em;
+  color: #f4c542;
+}
+.sc-ticket p {
+  margin: 0;
+  padding: 8px 12px 9px;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.sc-ticket strong {
+  display: block;
+  font-size: 10px;
+  color: #f4c542;
+  letter-spacing: 0.1em;
+}
+
+.story-card .sticker-deco {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+}
+.sc-deco-1 { right: 30px; top: 246px; }
+.sc-deco-2 { left: 192px; top: 198px; width: 30px !important; }
+.sc-deco-3 { left: 196px; top: 384px; width: 28px !important; }
+
+.sc-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  font: 8.5px 'Courier Prime', 'Noto Serif TC', monospace;
+  letter-spacing: 0.12em;
+  color: rgba(91, 58, 36, 0.7);
+}
+
+/* ── 存圖彈窗 ─────────────────────── */
+.card-stage {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  pointer-events: none;
+}
+.save-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  background: rgba(30, 24, 20, 0.72);
+  backdrop-filter: blur(3px);
+}
+.save-modal img {
+  max-height: min(68dvh, 640px);
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  background: #f7f1e5;
+}
+.save-modal .hint {
+  margin: 0;
+  color: #f2ead9;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.save-modal .save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.save-modal .loading {
+  color: #f2ead9;
+  font: 1rem 'LXGW WenKai TC', serif;
+}
+.save-modal .back {
+  padding: 8px 20px;
+  border: 1px solid rgba(242, 234, 217, 0.55);
+  border-radius: 999px;
+  color: #f2ead9;
+}
+.save-modal .close-btn {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

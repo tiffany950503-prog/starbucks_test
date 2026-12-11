@@ -267,3 +267,16 @@
     animation: none;
   }
 }
+
+/* 小手機：「略過」放到標題那一行，不要蓋到分鏡 */
+@media (max-width: 480px) {
+  /* 標題留位置但不顯示，那一行讓給「略過」 */
+  .intro-title {
+    visibility: hidden;
+  }
+  .intro-skip {
+    top: 6px;
+    right: 10px;
+    padding: 4px 12px;
+  }
+}
