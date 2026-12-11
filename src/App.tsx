@@ -3,12 +3,18 @@ import { questions, guessTimeSlot } from './data/questions';
 import { SUPPORT_LINE } from './data/feedback';
 import type { Answers } from './data/types';
 import { recommend } from './lib/recommend';
+import Intro from './intro/Intro';
 
 /**
  * 第一階段：用來驗證資料與推薦邏輯的測試頁。
  * 之後的階段會換成開場動畫、題目卡片、製作動畫與拼貼結果頁。
  */
 export default function App() {
+  const [stage, setStage] = useState<'intro' | 'quiz'>('intro');
+  return stage === 'intro' ? <Intro onEnter={() => setStage('quiz')} /> : <LogicTestPage />;
+}
+
+function LogicTestPage() {
   const [answers, setAnswers] = useState<Answers>({
     exam: 'final',
     daysLeft: '1-3',

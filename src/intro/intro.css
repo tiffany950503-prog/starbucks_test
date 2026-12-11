@@ -1,0 +1,265 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #15110e;
+  color: #f2f0eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-title {
+  font-family: 'Courier Prime', monospace;
+  letter-spacing: 0.35em;
+  font-size: clamp(0.7rem, 1.6vw, 0.95rem);
+  color: #c9b79c;
+  margin: 0 0 clamp(16px, 3vh, 32px);
+}
+
+/* ── 四格分鏡 ─────────────────────────────── */
+.storyboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.6vw, 22px);
+  width: min(1200px, 92vw);
+}
+
+.panel {
+  margin: 0;
+  will-change: transform, opacity;
+}
+
+.panel-frame {
+  position: relative;
+  aspect-ratio: 300 / 360;
+  background: #0b0908;
+  /* 底片的齒孔 */
+  padding: 14px 6px;
+  border-radius: 4px;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 6px, #e9dcc6 6px 12px, transparent 12px 20px),
+    repeating-linear-gradient(90deg, transparent 0 6px, #e9dcc6 6px 12px, transparent 12px 20px);
+  background-size: 100% 5px, 100% 5px;
+  background-position: 0 4px, 0 calc(100% - 4px);
+  background-repeat: no-repeat;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.panel-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  filter: sepia(0.15) contrast(1.02);
+}
+
+.panel-slate {
+  position: absolute;
+  top: 20px;
+  left: 12px;
+  z-index: 1;
+  font: 700 10px/1 'Courier Prime', monospace;
+  letter-spacing: 0.1em;
+  color: #f2f0eb;
+  background: rgba(20, 15, 12, 0.75);
+  padding: 4px 6px;
+  border-radius: 2px;
+}
+.panel-slate i {
+  font-style: normal;
+  color: #e0574a;
+  animation: rec 1s steps(2) infinite;
+}
+@keyframes rec {
+  50% { opacity: 0; }
+}
+
+.panel figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+}
+.panel-meta {
+  font: 0.72rem 'Courier Prime', monospace;
+  color: #c9b79c;
+  letter-spacing: 0.08em;
+}
+.panel figcaption strong {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+}
+.panel-line {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #d8cdbd;
+}
+
+/* 手機：2 × 2 */
+@media (max-width: 640px) {
+  .storyboard {
+    grid-template-columns: repeat(2, 1fr);
+    width: 92vw;
+  }
+  .panel-line {
+    display: none;
+  }
+}
+@media (max-height: 640px) and (min-width: 641px) {
+  .panel-line {
+    display: none;
+  }
+}
+
+/* ── 長鏡頭 ─────────────────────────────── */
+.film {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, #e2d0b9, #b8987a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.film-svg {
+  width: 100%;
+  height: 100%;
+}
+.film-finale {
+  position: absolute;
+  top: 9vh;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  font-family: 'Noto Serif TC', serif;
+  color: #3b2418;
+  text-align: center;
+  pointer-events: none;
+}
+.film-finale-line {
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  letter-spacing: 0.12em;
+}
+.film-finale-line.is-last {
+  margin-top: 0.4em;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3.2vw, 2.2rem);
+}
+.film-cta {
+  pointer-events: auto;
+  margin-top: 1.1em;
+  padding: 0.85em 1.8em;
+  border: none;
+  border-radius: 999px;
+  background: #1e3932;
+  color: #f2f0eb;
+  font: 700 1rem 'Noto Serif TC', serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #0f201b, 0 12px 24px rgba(30, 57, 50, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.film-cta:hover {
+  transform: translateY(-2px);
+}
+.film-cta:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #0f201b;
+}
+
+/* 手機直式時，字母在畫面中間；句子放上面 */
+@media (max-aspect-ratio: 1/1) {
+  .film-finale {
+    top: 12vh;
+  }
+}
+
+/* ── 電影感效果 ─────────────────────────────── */
+.letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: #000;
+  z-index: 5;
+  pointer-events: none;
+}
+.letterbox.top { top: 0; }
+.letterbox.bottom { bottom: 0; }
+
+.light-leak {
+  position: fixed;
+  inset: -20%;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 30%, rgba(255, 170, 80, 0.9), transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(255, 120, 60, 0.7), transparent 40%);
+  mix-blend-mode: screen;
+}
+
+.shutter {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.6s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, -2%); }
+  100% { transform: translate(3%, 1%); }
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45));
+}
+
+.intro-skip {
+  position: fixed;
+  top: calc(7vh + 12px);
+  right: 16px;
+  z-index: 8;
+  background: rgba(20, 15, 12, 0.55);
+  color: #f2f0eb;
+  border: 1px solid rgba(242, 240, 235, 0.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: 0.8rem 'Courier Prime', monospace;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.intro-done .intro-skip {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .panel-slate i {
+    animation: none;
+  }
+}
