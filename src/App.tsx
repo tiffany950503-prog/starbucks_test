@@ -5,9 +5,8 @@ import Intro from './intro/Intro';
 import { recommend } from './lib/recommend';
 import Quiz from './quiz/Quiz';
 import ResultPreview from './result/ResultPreview';
-import Wheel from './wheel/Wheel';
 
-type Stage = 'intro' | 'quiz' | 'wheel' | 'result';
+type Stage = 'intro' | 'quiz' | 'result';
 
 const params = new URLSearchParams(window.location.search);
 /** ?debug 打開邏輯測試頁；?start=quiz 可跳過開場直接從題目開始 */
@@ -21,9 +20,9 @@ export default function App() {
   if (DEBUG) return <LogicTestPage />;
 
   const finishQuiz = (answers: Answers) => {
-    // 推薦只算一次：轉盤和結果頁用的是同一個結果
+    // 推薦只算一次，之後的製作動畫和結果頁都用同一個結果
     setRec(recommend(answers));
-    setStage('wheel');
+    setStage('result');
     window.scrollTo(0, 0);
   };
 
@@ -32,8 +31,6 @@ export default function App() {
       return <Intro onEnter={() => setStage('quiz')} />;
     case 'quiz':
       return <Quiz onDone={finishQuiz} />;
-    case 'wheel':
-      return <Wheel rec={rec!} onDone={() => setStage('result')} />;
     case 'result':
       return <ResultPreview rec={rec!} onRestart={() => setStage('quiz')} />;
   }

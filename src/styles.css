@@ -23,7 +23,7 @@ body { margin: 0; }
 .note { background: #fff8e1; padding: 8px; border-radius: 6px; }
 .dev footer { margin-top: 32px; font-size: 0.8rem; opacity: 0.7; text-align: center; }
 
-/* 紙張質感背景（題目、轉盤、結果頁共用） */
+/* 紙張質感背景（題目、結果頁共用） */
 .paper {
   background-color: #efe4d2;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
