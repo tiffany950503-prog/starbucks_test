@@ -17,6 +17,7 @@ npm run build   # 型別檢查 + 打包
 開發時的捷徑：
 - `?start=quiz`：跳過開場，直接從題目開始
 - `?start=brew&drink=caramel-macchiato&pumps=2`：直接看某杯飲品的製作動畫（飲品 id 見 `src/data/drinks.ts`）
+- `?start=result&drink=java-chip-frappuccino&night`：直接看拼貼結果頁（`&night` 會顯示深夜提醒）
 - `?debug`：邏輯測試頁
 
 ## 檔案結構
@@ -31,7 +32,7 @@ npm run build   # 型別檢查 + 打包
 | `src/intro/` | 開場動畫：四格插圖、長鏡頭場景、時間軸（節奏在 `introTimeline.ts` 的 `TIMING`） |
 | `src/quiz/` | 題目卡片、點單小票、電量滑桿 |
 | `src/brew/` | 飲品製作動畫：`plan.ts` 把步驟換算成每層高度，`brewTimeline.ts` 播放（節奏在 `BREW_TIMING`） |
-| `src/result/` | 暫時的結果頁（第五階段會換成拼貼結果頁） |
+| `src/result/` | 拼貼結果頁；拍立得裡的照片是製作動畫的最後一格 |
 | `src/lib/recommend.ts` | 推薦邏輯與咖啡因安全規則 |
 | `src/lib/recommend.test.ts` | 單元測試 |
 
@@ -41,5 +42,5 @@ npm run build   # 型別檢查 + 打包
 - [x] 2. 開場動態頁（四格分鏡 → 電影轉場 → 咖啡倒滿玻璃字母）
 - [x] 3. 狀態篩選（題目卡片 + 點單小票）
 - [x] 4. 飲品製作動畫（冰塊、糖漿壓瓶、倒料、奶泡、鮮奶油、淋醬、攪拌、杯蓋）
-- [ ] 5. 拼貼結果頁
+- [x] 5. 拼貼結果頁（剪報標題、拍立得、撕邊紙、筆記本、票根、便利貼、紙膠帶、印章）
 - [ ] 6. 儲存圖片、RWD、效能

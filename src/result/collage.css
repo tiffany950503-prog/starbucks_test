@@ -1,0 +1,373 @@
+/* ── 第四步：拼貼結果頁 ─────────────────────── */
+.collage {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 12px 40px;
+  color: var(--green);
+  overflow-x: hidden;
+}
+
+/* 方格筆記紙底 */
+.board {
+  position: relative;
+  width: min(960px, 100%);
+  padding: 30px 18px 40px;
+  background-color: #f7f1e5;
+  background-image:
+    linear-gradient(rgba(30, 57, 50, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 57, 50, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  box-shadow: 0 2px 0 #e0d2bb, 0 24px 50px rgba(60, 40, 20, 0.18);
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'date'
+    'title'
+    'photo'
+    'text';
+  gap: 22px;
+}
+@media (min-width: 820px) {
+  .board {
+    padding: 40px 44px 56px;
+    grid-template-columns: 340px 1fr;
+    grid-template-areas:
+      'date  date'
+      'photo title'
+      'photo text';
+    column-gap: 48px;
+    row-gap: 18px;
+  }
+}
+
+.date-tag {
+  grid-area: date;
+  justify-self: start;
+  padding: 6px 14px 6px 12px;
+  background: #1e3932;
+  color: #f2ead9;
+  font: 700 0.78rem 'Courier Prime', monospace;
+  letter-spacing: 0.14em;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%);
+  padding-right: 26px;
+}
+
+/* 剪報拼字標題 */
+.title-block {
+  grid-area: title;
+  position: relative;
+}
+.title-kicker {
+  margin: 0 0 10px;
+  font: 1.05rem 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  color: var(--brown);
+}
+.ransom {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 4px;
+  font-size: clamp(2rem, 9vw, 3.2rem);
+  line-height: 1;
+}
+.ransom-char {
+  display: inline-block;
+  padding: 0.12em 0.14em 0.16em;
+  font-weight: 900;
+  box-shadow: 2px 3px 0 rgba(43, 36, 32, 0.25);
+}
+.name-en {
+  margin: 12px 0 0;
+  font: 0.82rem 'Courier Prime', monospace;
+  letter-spacing: 0.12em;
+  color: var(--brown);
+}
+
+/* 拍立得 + 便利貼 */
+.photo-col {
+  grid-area: photo;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 40px;
+}
+.polaroid {
+  position: relative;
+  margin: 0;
+  width: min(300px, 78vw);
+  padding: 12px 12px 0;
+  background: #fff;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1), 0 14px 28px rgba(60, 40, 20, 0.2);
+}
+.polaroid-photo {
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #fbf7f0, color-mix(in srgb, var(--accent) 38%, #efe4d2));
+}
+.photo {
+  width: 100%;
+  height: 100%;
+  padding: 6% 10% 0;
+}
+.photo .brew-svg {
+  width: 100%;
+  height: auto;
+}
+.polaroid figcaption {
+  padding: 12px 6px 18px;
+  text-align: center;
+  font: 1.05rem 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  color: #3b2418;
+}
+
+.sticky {
+  position: relative;
+  width: min(220px, 60vw);
+  margin-top: 16px;
+  margin-left: 40%;
+  padding: 26px 18px 22px;
+  background: #fbe38a;
+  box-shadow: 0 10px 18px rgba(60, 40, 20, 0.18);
+  font: 1.15rem/1.5 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  color: #3b2418;
+}
+.sticky::after {
+  /* 便利貼的捲角 */
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border-width: 0 0 18px 18px;
+  border-style: solid;
+  border-color: transparent transparent #efe4d2 #e9cd6c;
+}
+.sticky p {
+  margin: 0;
+}
+
+/* 文字區的紙片 */
+.text-col {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.text-col h2 {
+  margin: 0 0 6px;
+  font: 700 0.95rem 'Courier Prime', 'Noto Serif TC', monospace;
+  letter-spacing: 0.1em;
+  color: #b5452f;
+}
+.text-col p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+/* 撕邊的牛皮紙 */
+.reason {
+  padding: 22px 20px;
+  background: #e3c9a3;
+  color: #2b2420;
+}
+.reason h2 {
+  color: #6f4e37;
+}
+
+.night-note {
+  position: relative;
+  padding: 16px 18px;
+  background: #24324a;
+  color: #f2ead9;
+  font-size: 0.92rem;
+}
+.night-note p {
+  margin-top: 4px;
+}
+
+/* 橫線筆記本 */
+.notebook {
+  position: relative;
+  padding: 22px 18px 18px 40px;
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(90deg, transparent 28px, rgba(232, 120, 120, 0.5) 28px, rgba(232, 120, 120, 0.5) 30px, transparent 30px),
+    repeating-linear-gradient(transparent 0 27px, rgba(70, 120, 160, 0.18) 27px 28px);
+  box-shadow: 0 8px 18px rgba(60, 40, 20, 0.14);
+  line-height: 28px;
+}
+.notebook p {
+  line-height: 28px;
+}
+.notebook-tag {
+  font: 0.95rem 'LXGW WenKai TC', 'Noto Serif TC', serif;
+  color: var(--brown);
+}
+.empathy {
+  font: 700 1.1rem 'Noto Serif TC', serif;
+  color: var(--green);
+  margin: 4px 0 8px !important;
+}
+.insight-label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 8px;
+  line-height: 22px;
+  background: var(--green);
+  color: var(--cream);
+  font-size: 0.75rem;
+  border-radius: 3px;
+  vertical-align: 2px;
+}
+
+/* 票根 */
+.ticket {
+  display: flex;
+  background: #fbf7f0;
+  border: 2px solid var(--green);
+  box-shadow: 4px 5px 0 var(--green);
+}
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 8px;
+  background: var(--green);
+  color: var(--cream);
+  font: 700 0.7rem 'Courier Prime', monospace;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+  border-right: 2px dashed #fbf7f0;
+}
+.ticket-body {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.ticket-body strong {
+  display: block;
+  font: 700 0.9rem 'Courier Prime', 'Noto Serif TC', monospace;
+  color: #b5452f;
+  letter-spacing: 0.08em;
+}
+.ticket-body input {
+  flex: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 4px;
+  border: 2.5px solid var(--green);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.ticket-body input:checked {
+  background: var(--green);
+}
+.ticket-body input:checked::after {
+  content: '✓';
+  color: var(--cream);
+  font-weight: 700;
+}
+.ticket-body input:checked + span {
+  text-decoration: line-through;
+  text-decoration-color: rgba(181, 69, 47, 0.7);
+}
+
+/* 紙膠帶 */
+.washi {
+  position: absolute;
+  z-index: 2;
+  width: 96px;
+  height: 26px;
+  background: rgba(232, 160, 160, 0.62);
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.25) 0 6px, transparent 6px 12px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.washi-a { top: -12px; left: -22px; transform: rotate(-32deg); }
+.washi-b { top: -10px; right: -24px; transform: rotate(28deg); background-color: rgba(244, 197, 66, 0.6); }
+.washi-c { top: -12px; left: 50%; margin-left: -40px; width: 80px; transform: rotate(-4deg); background-color: rgba(127, 163, 91, 0.55); }
+.washi-d { top: -12px; right: 18px; width: 70px; transform: rotate(6deg); background-color: rgba(244, 197, 66, 0.6); }
+.washi-e { top: -12px; left: 24px; transform: rotate(-5deg); background-color: rgba(30, 57, 50, 0.35); }
+
+/* 印章（跟著標題區塊定位，名稱再長也不會蓋到字） */
+.ink-stamp {
+  position: absolute;
+  right: -4px;
+  top: -70px;
+  z-index: 3;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid rgba(181, 69, 47, 0.85);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px #f7f1e5, inset 0 0 0 6px rgba(181, 69, 47, 0.85);
+  color: rgba(181, 69, 47, 0.9);
+  font-family: 'Noto Serif TC', serif;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.ink-stamp span {
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+.ink-stamp small {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+}
+@media (min-width: 820px) {
+  .ink-stamp {
+    top: -84px;
+    right: -10px;
+    width: 120px;
+    height: 120px;
+  }
+  .ink-stamp span {
+    font-size: 1.1rem;
+  }
+}
+
+/* 小貼紙 */
+.sticker-deco {
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+}
+.deco-1 { left: 6px; top: 46%; }
+.deco-2 { right: 10px; top: 40%; width: 38px; }
+.deco-3 { left: 10px; bottom: 16px; width: 36px; }
+.deco-4 { right: 20px; bottom: 10px; }
+@media (min-width: 820px) {
+  .deco-1 { left: 18px; top: auto; bottom: 120px; }
+  .deco-2 { right: auto; left: 330px; top: 70px; }
+  .deco-3 { left: 300px; bottom: 30px; }
+  .deco-4 { right: 26px; bottom: 26px; }
+}
+
+.collage-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+}
+.collage-footer {
+  margin-top: 26px;
+  max-width: 560px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--brown);
+}
